@@ -8,6 +8,9 @@ const char* password = "testtest";
 
 WebSocketsServer webSocket = WebSocketsServer(81);
 
+
+const int potentiometerPin = A0;
+
 Servo myServo;
 const int servoPin = D4;
 const int minAngle = 0;
