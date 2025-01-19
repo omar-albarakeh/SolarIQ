@@ -68,7 +68,11 @@ void loop() {
     }
     delay(1000);
 
-    
+    for (angle = maxAngle; angle >= minAngle; angle--) {
+      myServo.write(angle);
+      delay(stepDelay);
+    }
+    delay(1000);
   }
 
 
