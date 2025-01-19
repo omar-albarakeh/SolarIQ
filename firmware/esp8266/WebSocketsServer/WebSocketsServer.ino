@@ -38,7 +38,9 @@ int datasetIndex = 0;
 
 
 void setup() {
-  // put your setup code here, to run once:
+  Serial.println("Connecting to Wi-Fi...");
+  WiFi.begin(ssid, password);
+
 
 }
 
