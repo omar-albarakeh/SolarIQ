@@ -100,5 +100,29 @@ if (datasetIndex < datasetSize) {
 
   delay(1000);
 }
+void webSocketEvent(uint8_t clientNum, WStype_t type, uint8_t* payload, size_t length) {
+  switch (type) {
+    case WStype_DISCONNECTED:
+      Serial.printf("[%u] Disconnected\n", clientNum);
+      break;
+    case WStype_CONNECTED: {
+      IPAddress ip = webSocket.remoteIP(clientNum);
+      Serial.printf("[%u] Connected from %s\n", clientNum, ip.toString().c_str());
+      break;
+    }
+    case WStype_TEXT: {
+      String message = String((char *)payload);
+      Serial.printf("[%u] Received: %s\n", clientNum, payload);
 
+      if (message == "on") {
+        servoEnabled = true;
+        Serial.println("Servo enabled");
+      } else if (message == "off") {
+        servoEnabled = false;
+        Serial.println("Servo disabled");
+      }
+      break;
+    }
+  }
+}
 }
