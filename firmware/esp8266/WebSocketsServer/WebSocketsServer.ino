@@ -6,7 +6,7 @@
 const char* ssid = "test";
 const char* password = "testtest";
 
-
+WebSocketsServer webSocket = WebSocketsServer(81);
 void setup() {
   // put your setup code here, to run once:
 
