@@ -45,6 +45,9 @@ void setup() {
     delay(500);
     Serial.print(".");
   }
+Serial.println("\nConnected to Wi-Fi");
+  Serial.print("IP address: ");
+  Serial.println(WiFi.localIP());
 
 
 }
