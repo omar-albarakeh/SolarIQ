@@ -74,6 +74,13 @@ void loop() {
     }
     delay(1000);
   }
+if (datasetIndex < datasetSize) {
+    float voltage = voltageDataset[datasetIndex];
+    float current = currentDataset[datasetIndex];
+    float soc = calculateSoC(voltage, current);
 
+  
+  delay(1000);
+}
 
 }
