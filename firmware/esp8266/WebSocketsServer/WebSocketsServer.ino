@@ -79,7 +79,25 @@ if (datasetIndex < datasetSize) {
     float current = currentDataset[datasetIndex];
     float soc = calculateSoC(voltage, current);
 
-  
+    int potentiometerValue = analogRead(potentiometerPin);
+    int potentio = map(potentiometerValue, 0, 1023, 0, 100);
+
+    StaticJsonDocument<128> doc;
+    doc["potentio"] = potentio;
+    doc["voltage"] = voltage;
+    doc["current"] = current;
+    doc["soc"] = soc;
+    String jsonMessage;
+    serializeJson(doc, jsonMessage);
+
+    webSocket.broadcastTXT(jsonMessage);
+    Serial.println("Sent: " + jsonMessage);
+
+    datasetIndex++;
+  } else {
+    datasetIndex = 0;
+  }
+
   delay(1000);
 }
 
