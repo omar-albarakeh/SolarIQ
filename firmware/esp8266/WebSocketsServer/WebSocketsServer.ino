@@ -3,6 +3,9 @@
 #include <WebSocketsServer.h>
 #include <ArduinoJson.h>
 
+const char* ssid = "test";
+const char* password = "testtest";
+
 
 void setup() {
   // put your setup code here, to run once:
