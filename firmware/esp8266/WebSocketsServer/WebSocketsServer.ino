@@ -38,21 +38,25 @@ int datasetIndex = 0;
 
 
 void setup() {
+  Serial.begin(115200);
+
+  myServo.attach(servoPin);
+
   Serial.println("Connecting to Wi-Fi...");
   WiFi.begin(ssid, password);
-
   while (WiFi.status() != WL_CONNECTED) {
     delay(500);
     Serial.print(".");
   }
-Serial.println("\nConnected to Wi-Fi");
+  Serial.println("\nConnected to Wi-Fi");
   Serial.print("IP address: ");
   Serial.println(WiFi.localIP());
+
   webSocket.begin();
   webSocket.onEvent(webSocketEvent);
   Serial.println("WebSocket server started on port 81");
-
 }
+
 
 void loop() {
   // put your main code here, to run repeatedly:
