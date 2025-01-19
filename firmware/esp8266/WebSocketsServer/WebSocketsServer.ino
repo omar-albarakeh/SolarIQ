@@ -61,4 +61,15 @@ void setup() {
 void loop() {
  webSocket.loop();
 
+  if (servoEnabled) {
+    for (angle = minAngle; angle <= maxAngle; angle++) {
+      myServo.write(angle);
+      delay(stepDelay);
+    }
+    delay(1000);
+
+    
+  }
+
+
 }
