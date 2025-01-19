@@ -48,7 +48,9 @@ void setup() {
 Serial.println("\nConnected to Wi-Fi");
   Serial.print("IP address: ");
   Serial.println(WiFi.localIP());
-
+  webSocket.begin();
+  webSocket.onEvent(webSocketEvent);
+  Serial.println("WebSocket server started on port 81");
 
 }
 
