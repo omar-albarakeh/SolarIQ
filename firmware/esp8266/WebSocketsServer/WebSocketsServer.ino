@@ -3,14 +3,6 @@
 #include <WebSocketsServer.h>
 #include <ArduinoJson.h>
 
-const char* ssid = "test";
-const char* password = "testtest";
-
-WebSocketsServer webSocket = WebSocketsServer(81);
-
-
-const int potentiometerPin = A0;
-
 Servo myServo;
 const int servoPin = D4;
 const int minAngle = 0;
@@ -18,6 +10,13 @@ const int maxAngle = 190;
 const int stepDelay = 3;
 bool servoEnabled = false;
 int angle = 0;
+
+const char* ssid = "test";
+const char* password = "testtest";
+
+WebSocketsServer webSocket = WebSocketsServer(81);
+
+const int potentiometerPin = A0;
 
 const int datasetSize = 50;
 float voltageDataset[datasetSize] = {
@@ -35,7 +34,6 @@ float currentDataset[datasetSize] = {
   18.0, 18.2, 18.4, 18.6, 18.8, 19.0, 19.2, 19.4, 19.6, 19.8
 };
 int datasetIndex = 0;
-
 
 void setup() {
   Serial.begin(115200);
@@ -57,9 +55,8 @@ void setup() {
   Serial.println("WebSocket server started on port 81");
 }
 
-
 void loop() {
- webSocket.loop();
+  webSocket.loop();
 
   if (servoEnabled) {
     for (angle = minAngle; angle <= maxAngle; angle++) {
@@ -74,7 +71,8 @@ void loop() {
     }
     delay(1000);
   }
-if (datasetIndex < datasetSize) {
+
+  if (datasetIndex < datasetSize) {
     float voltage = voltageDataset[datasetIndex];
     float current = currentDataset[datasetIndex];
     float soc = calculateSoC(voltage, current);
@@ -100,6 +98,7 @@ if (datasetIndex < datasetSize) {
 
   delay(1000);
 }
+
 void webSocketEvent(uint8_t clientNum, WStype_t type, uint8_t* payload, size_t length) {
   switch (type) {
     case WStype_DISCONNECTED:
@@ -125,4 +124,9 @@ void webSocketEvent(uint8_t clientNum, WStype_t type, uint8_t* payload, size_t l
     }
   }
 }
+
+float calculateSoC(float voltage, float current) {
+  const float minVoltage = 14.0;
+  const float maxVoltage = 24.0;
+  return ((voltage - minVoltage) / (maxVoltage - minVoltage)) * 100;
 }
