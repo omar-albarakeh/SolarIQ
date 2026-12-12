@@ -3,10 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import AuthService from '../services/AuthService';
 import AuthContainer from '../components/AuthContainer';
 import AuthTitle from '../components/AuthTitle';
-import ErrorMessage from '../components/ErrorMessage';
+import ErrorMessage from '../components/errormessage';
 import InputField from '../components/InputField';
-import AuthButton from '../components/AuthButton';
-import AuthFooter from '../components/AuthFooter';
+import AuthButton from '../components/authbutton';
+import AuthFooter from '../components/authfooter';
 
 const Signup = () => {
 

@@ -4,9 +4,9 @@ import AuthService from '../services/AuthService';
 import AuthContainer from '../components/AuthContainer';
 import AuthTitle from '../components/AuthTitle';
 import InputField from '../components/InputField';
-import AuthButton from '../components/AuthButton';
-import AuthFooter from '../components/AuthFooter';
-import ErrorMessage from '../components/ErrorMessage';
+import AuthButton from '../components/authbutton';
+import AuthFooter from '../components/authfooter';
+import ErrorMessage from '../components/errormessage';
 
 const Login = () => {
   const [formData, setFormData] = useState({ email: '', password: '' });

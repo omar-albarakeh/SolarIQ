@@ -10,7 +10,7 @@ import {
 } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
 import { CommunityService } from './community.service';
-import { CreatePostDto } from './Dto/createPost';
+import { CreatePostDto } from './Dto/createpost';
 import { AddCommentDto } from './Dto/addComment';
 
 @Controller('community')

@@ -4,7 +4,7 @@ import { MessagesGateway } from './messages.gateway';
 import { MessageService } from './message.service';
 import { MessageRepository } from './message.repository';
 import { Message, MessageSchema } from './message.schema';
-import { AuthModule } from '../auth/auth.module'; 
+import { AuthModule } from '../Auth/auth.module'; 
 import { MessageController } from './message.controller';
 
 @Module({

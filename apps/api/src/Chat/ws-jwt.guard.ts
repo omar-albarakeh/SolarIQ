@@ -5,7 +5,7 @@
 //   UnauthorizedException,
 // } from '@nestjs/common';
 // import { JwtService } from '@nestjs/jwt';
-// import { AuthService } from '../auth/auth.service'; // Import AuthService to validate tokens
+// import { AuthService } from '../Auth/auth.service'; // Import AuthService to validate tokens
 // import { Socket } from 'socket.io'; // Import Socket type from socket.io
 
 // @Injectable()

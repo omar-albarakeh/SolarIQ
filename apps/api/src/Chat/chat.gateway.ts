@@ -12,7 +12,7 @@
 // import { UseGuards } from '@nestjs/common';
 // import { WsJwtGuard } from './ws-jwt.guard'; // Import the WebSocket JWT guard
 // import { ChatService } from './chat.service'; // Import ChatService to handle message logic
-// import { AuthService } from '../auth/auth.service'; // Import AuthService to fetch user info
+// import { AuthService } from '../Auth/auth.service'; // Import AuthService to fetch user info
 // import { MessageDto } from './message.dto'; // Import MessageDto
 
 // @WebSocketGateway({

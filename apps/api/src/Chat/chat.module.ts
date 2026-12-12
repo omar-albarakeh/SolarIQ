@@ -4,7 +4,7 @@
 // import { ChatGateway } from './chat.gateway';
 // import { MessageSchema } from './message.schema';
 // import { ChatSchema } from './chat.schema';
-// import { AuthModule } from '../auth/auth.module'; // Import AuthModule to use AuthService
+// import { AuthModule } from '../Auth/auth.module'; // Import AuthModule to use AuthService
 // import { JwtModule } from '@nestjs/jwt'; // Import JwtModule to use JwtService
 // import { WsJwtGuard } from './ws-jwt.guard'; // Import WsJwtGuard
 
