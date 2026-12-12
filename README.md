@@ -1,8 +1,8 @@
-<img src="./readme/title1.svg"/>
+<img src="./docs/screenshots/title1.svg"/>
 
 <br><br>
 
-<img src="./readme/title2.svg"/>
+<img src="./docs/screenshots/title2.svg"/>
 
 
 
@@ -10,6 +10,32 @@
  >It provides real-time insights into your solar panel performance, predicts energy production based on weather forecasts,
   >and offers personalized advice from our AI solar advisor. By connecting you with a community of solar enthusiasts,
    >we empower you to optimize your solar system and contribute to a sustainable future.
+
+## Repository structure
+
+| Folder | Contents |
+| --- | --- |
+| `apps/api` | NestJS backend used by the web and mobile apps (port 3001) |
+| `apps/api-next` | Newer NestJS backend (port 3000), not yet used by the apps |
+| `apps/web` | React dashboard |
+| `apps/mobile` | Flutter app |
+| `firmware/esp8266` | ESP8266 firmware |
+| `docs/screenshots` | Images used in this README |
+
+## Getting started
+
+```bash
+# Backend: copy .env.example to .env and fill in the values first
+cd apps/api && npm ci && npm run start:dev
+
+# Web
+cd apps/web && npm ci && npm start
+
+# Mobile
+cd apps/mobile && flutter pub get && flutter run
+```
+
+The mobile app has the server's local IP address written in `lib/Services`. Change it to your own.
 
 #### User Stories
 
@@ -37,7 +63,7 @@
 
 
 
-<img src="./readme/title3.svg"/>
+<img src="./docs/screenshots/title3.svg"/>
 
 ### SOLARIQ is built using the following technologies:
 
@@ -54,7 +80,7 @@
 <br><br>
 
 
-<img src="./readme/title4.svg"/>
+<img src="./docs/screenshots/title4.svg"/>
 We designed SOLARIQ using wireframes and mockups, iterating on the design until we reached the ideal layout for easy navigation and a seamless user experience.
 
 - Project Figma design [figma](https://www.figma.com/design/5H9Fa6QPBZsvvb9nZchmTV/Untitled?t=n2Z8NsetSEEd6VQz-1)
@@ -63,57 +89,57 @@ We designed SOLARIQ using wireframes and mockups, iterating on the design until 
 
 | Market screen                                | ChatBot Screen                                   | RealTime Screen                                  |
 | ------------------------------------------ | -------------------------------------------------------- |-------------------------------------------------------- |
-| ![Market](./readme/images/market2.png) | ![AI](./readme/images/chatbot2.png) |![Realtime](./readme/images/realtime2.png) |
+| ![Market](./docs/screenshots/images/market2.png) | ![AI](./docs/screenshots/images/chatbot2.png) |![Realtime](./docs/screenshots/images/realtime2.png) |
 <br><br>
 
 
-<img src="./readme/title5.svg"/>
+<img src="./docs/screenshots/title5.svg"/>
 This JSON format presents a modular representation of MongoDB schemas, showcasing User, Cart, SolarInfo, Item, and Weather models. Each schema is designed with enhanced clarity, descriptions, and references to establish relationships between collections. This structure ensures efficient data management and scalability for a solar energy management system. <br>
 
 
 | Backend Schema                              | Weather Schema                                   | 
 | ------------------------------------------ | -------------------------------------------------------- |
-| ![Backend Schema ](./readme/schema.v1.png) | ![Weather Schema](./readme/code3.png) |
+| ![Backend Schema ](./docs/screenshots/schema.v1.png) | ![Weather Schema](./docs/screenshots/code3.png) |
 
 
-<img src="./readme/title6.svg"/>
+<img src="./docs/screenshots/title6.svg"/>
 
 ### User Screens (Mobile)
 | Login screen  | Register screen | Solarinfo Form |
 | ---| ---| ---|
-| ![Login screen](readme/gif/signin.gif) | ![Register screen](readme/gif/signupscreen1.gif) | ![Solarinfo Form](readme/gif/solarinfo2.gif)
+| ![Login screen](./docs/screenshots/gif/signin.gif) | ![Register screen](./docs/screenshots/gif/signupscreen1.gif) | ![Solarinfo Form](./docs/screenshots/gif/solarinfo2.gif)
 | Battery Life Tracking | Real Time Monitoring | Weather Power Prediction |
-| ![Battery Life Tracking](readme/gif/batterylife.gif) | ![fsdaf](readme/gif/realtime2.gif) | ![fsdaf](readme/gif/weather.gif)
+| ![Battery Life Tracking](./docs/screenshots/gif/batterylife.gif) | ![fsdaf](./docs/screenshots/gif/realtime2.gif) | ![fsdaf](./docs/screenshots/gif/weather.gif)
 | Community | Market | ChatBot |
-| ![Battery Life Tracking](readme/gif/community2.gif) | ![fsdaf](readme/gif/market2.gif) | ![fsdaf](readme/gif/chatbot.gif)
+| ![Battery Life Tracking](./docs/screenshots/gif/community2.gif) | ![fsdaf](./docs/screenshots/gif/market2.gif) | ![fsdaf](./docs/screenshots/gif/chatbot.gif)
 | ChatBot Form |
-| ![Battery Life Tracking](readme/gif/chatbotform.gif) 
+| ![Battery Life Tracking](./docs/screenshots/gif/chatbotform.gif) 
 
 ### Admin Screens (Web)
 | Login screen  | Register screen |  
 | ---| ---|
-| ![Landing](readme/gif/loginscreen.gif) | ![fsdaf](readme/gif/signupscreen.gif) |
+| ![Landing](./docs/screenshots/gif/loginscreen.gif) | ![fsdaf](./docs/screenshots/gif/signupscreen.gif) |
 | User-panel  |  Create-item |
 | ---| ---|
-| ![Landing](readme/gif/user-panel.gif) | ![fsdaf](readme/gif/create-item.gif) |
+| ![Landing](./docs/screenshots/gif/user-panel.gif) | ![fsdaf](./docs/screenshots/gif/create-item.gif) |
 | Update-item | Delete-item |
 | ---| ---|
-| ![Landing](readme/gif/update-item.gif) | ![fsdaf](readme/gif/delete-item3.gif) |
+| ![Landing](./docs/screenshots/gif/update-item.gif) | ![fsdaf](./docs/screenshots/gif/deleteitem3.gif) |
 
 ### IoT project
 In my IoT project, I integrated an ESP8266 microcontroller to serve as the communication bridge between various components, leveraging the concept of WebSocket for real-time, bidirectional data exchange. A potentiometer was utilized to simulate the behavior of a solar panel, capturing wattage. I could control the flow of watts by adjusting the potentiometer, and this data was transmitted to my **SolarIQ** Flutter application instantly. Additionally, the project included a bidirectional communication setup, enabling my Flutter app to send control signals to a servo motor. The servo motor, equipped with an ultrasonic sensor, functioned as a radar system to detect and measure distances dynamically. By utilizing WebSocket technology, this project ensured seamless, low-latency communication between hardware and software, enabling efficient real-time monitoring and control to emulate a smart solar energy system.
 <br>
-<img src="readme/Iotproject.jpg"/>
+<img src="./docs/screenshots/Iotproject.jpg"/>
 <br><br>
 <br><br>
-<img src="./readme/title7.svg"/>
+<img src="./docs/screenshots/title7.svg"/>
 ### Solar-IQ: Solar-Energy-Recommender:
 
 - This project leverages Gemini AI, a cutting-edge artificial intelligence engine, combined with advanced prompt engineering techniques, to deliver highly personalized and actionable recommendations for solar energy systems. By understanding user inputs such as budget, energy needs, location, and preferences, SolarIQ generates tailored suggestions that align with individual requirements.
 
-<img src="readme/prompt.png"/>
+<img src="./docs/screenshots/prompt.png"/>
 <!-- AWS Deployment -->
-<img src="./readme/title8.svg"/>
+<img src="./docs/screenshots/title8.svg"/>
 
 ### Deployment Description:
 
@@ -121,14 +147,14 @@ In my IoT project, I integrated an ESP8266 microcontroller to serve as the commu
 
 | Login API                        | Post like API           |
 | ----------------------------------- | ------------------------------- |
-| ![Login](./readme/images/Login.png) | ![adding-like](./readme/images/adding-like.png) |
+| ![Login](./docs/screenshots/images/Login.png) | ![adding-like](./docs/screenshots/images/adding-like.png) |
 | Create ChatRoom API                     | Send Message API                          |
-| ![create-chatroom](./readme/images/create-chatroom.png)  | ![sending-message](./readme/images/sending-message.png)   |
+| ![create-chatroom](./docs/screenshots/images/create-chatroom.png)  | ![sending-message](./docs/screenshots/images/sending-message.png)   |
 | Create Item API                     | Update Item API                          |
-| ![create-item](./readme/images/create-item.png)  | ![update-item](./readme/images/update-item.png)   |
+| ![create-item](./docs/screenshots/images/create-item.png)  | ![update-item](./docs/screenshots/images/update-item.png)   |
 
 <br><br>
-<img src="./readme/title10.svg"/>
+<img src="./docs/screenshots/title10.svg"/>
 
 > To set up Solar-IQ locally, follow these steps:
 
