@@ -11,6 +11,32 @@
   >and offers personalized advice from our AI solar advisor. By connecting you with a community of solar enthusiasts,
    >we empower you to optimize your solar system and contribute to a sustainable future.
 
+## Repository structure
+
+| Folder | Contents |
+| --- | --- |
+| `apps/api` | NestJS backend used by the web and mobile apps (port 3001) |
+| `apps/api-next` | Newer NestJS backend (port 3000), not yet used by the apps |
+| `apps/web` | React dashboard |
+| `apps/mobile` | Flutter app |
+| `firmware/esp8266` | ESP8266 firmware |
+| `docs/screenshots` | Images used in this README |
+
+## Getting started
+
+```bash
+# Backend: copy .env.example to .env and fill in the values first
+cd apps/api && npm ci && npm run start:dev
+
+# Web
+cd apps/web && npm ci && npm start
+
+# Mobile
+cd apps/mobile && flutter pub get && flutter run
+```
+
+The mobile app has the server's local IP address written in `lib/Services`. Change it to your own.
+
 #### User Stories
 
 #### Homeowner
